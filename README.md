@@ -3,7 +3,7 @@
 Landing page for **skov.am** — a static, dependency-free site in three languages (English, Armenian, Russian).
 
 - Content is taken from [www.skov.com](https://www.skov.com/en/) (the RU text uses SKOV's own Russian edition; HY is a translation of the same text).
-- Local contact details: 31/6 Manandyan, Yerevan, 0036, Armenia · +374 10 464664 · technichalsupport@skov.am
+- Local contact details: 31/6 Manandyan, Yerevan, 0036, Armenia · +374 10 464664 · technicalsupport@skov.am
 - Brand colours: navy `#003C65`, cyan `#00ADEE`, green `#009640`.
 
 ## Structure
@@ -58,4 +58,4 @@ doctl apps create --spec .do/app.yaml
    - `ns3.digitalocean.com`
 3. After DNS propagates, DigitalOcean issues the HTTPS certificate automatically.
 
-> Email: changing the nameservers moves all DNS to DigitalOcean. If `technichalsupport@skov.am` is hosted with a mail provider, add its MX/SPF/DKIM records in DigitalOcean → Networking → Domains → `skov.am`.
+> Email: changing the nameservers moves all DNS to DigitalOcean. If `technicalsupport@skov.am` is hosted with a mail provider, add its MX/SPF/DKIM records in DigitalOcean → Networking → Domains → `skov.am`.
