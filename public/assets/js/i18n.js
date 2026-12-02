@@ -106,7 +106,7 @@ window.SKOV_I18N = {
     "contact.email.label": "Email",
     "contact.phone.label": "Phone",
     "contact.map": "Open in maps",
-    "contact.global.label": "Global website",
+    "contact.support": "For support, contact us at:",
     "contact.service.title": "Service 24/7/365",
     "contact.service.text": "You can expect to have a speedy and expert service when needed.",
 
@@ -220,7 +220,7 @@ window.SKOV_I18N = {
     "contact.email.label": "Էլ. փոստ",
     "contact.phone.label": "Հեռախոս",
     "contact.map": "Բացել քարտեզում",
-    "contact.global.label": "Միջազգային կայք",
+    "contact.support": "Աջակցության համար գրեք մեզ՝",
     "contact.service.title": "Սպասարկում 24/7/365",
     "contact.service.text": "Անհրաժեշտության դեպքում կարող եք ակնկալել արագ և մասնագիտական սպասարկում։",
 
@@ -334,7 +334,7 @@ window.SKOV_I18N = {
     "contact.email.label": "Эл. почта",
     "contact.phone.label": "Телефон",
     "contact.map": "Открыть на карте",
-    "contact.global.label": "Международный сайт",
+    "contact.support": "По вопросам технической поддержки пишите нам:",
     "contact.service.title": "Обслуживание 24/7/365",
     "contact.service.text": "Вы можете рассчитывать на быстрое и квалифицированное обслуживание в случае необходимости.",
 

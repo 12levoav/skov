@@ -56,10 +56,6 @@
       btn.setAttribute("aria-pressed", active ? "true" : "false");
     });
 
-    // skov.com has an English and a Russian edition (no Armenian one).
-    document.querySelectorAll("[data-global-link]").forEach(function (a) {
-      a.href = lang === "ru" ? "https://www.skov.com/ru/" : "https://www.skov.com/en/";
-    });
 
     var toggle = document.querySelector(".nav-toggle");
     if (toggle) toggle.setAttribute("aria-label", t(lang, "nav.menu") || "Menu");
