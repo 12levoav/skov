@@ -1,0 +1,24 @@
+# DigitalOcean App Platform spec for skov.am
+# Create:  doctl apps create --spec .do/app.yaml
+# Update:  doctl apps update <APP_ID> --spec .do/app.yaml
+name: skov-am
+region: fra
+static_sites:
+  - name: web
+    github:
+      repo: 12levoav/skov
+      branch: main
+      deploy_on_push: true
+    source_dir: public
+    index_document: index.html
+    error_document: 404.html
+# The domains become active once skov.am's nameservers point to DigitalOcean
+# (ns1.digitalocean.com, ns2.digitalocean.com, ns3.digitalocean.com).
+# DigitalOcean then creates the DNS records and the Let's Encrypt certificate itself.
+domains:
+  - domain: skov.am
+    type: PRIMARY
+    zone: skov.am
+  - domain: www.skov.am
+    type: ALIAS
+    zone: skov.am
