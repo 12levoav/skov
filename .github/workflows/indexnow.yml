@@ -1,0 +1,24 @@
+# After every change to the site, wait for DigitalOcean to deploy it,
+# then tell Bing and Yandex (IndexNow) to re-crawl the pages.
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+    paths: ["public/**"]
+  workflow_dispatch:
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: true
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/indexnow.js --wait

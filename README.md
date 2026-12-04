@@ -39,9 +39,13 @@ title, description, canonical URL, `hreflang` links (hy / ru / en, `x-default` â
 Open Graph and Twitter tags, geo meta tags (Yerevan) and JSON-LD (`LocalBusiness`, `WebSite`, `WebPage`).
 `sitemap.xml` lists all three pages with their language versions; `robots.txt` points to it.
 
+Bing and Yandex are notified of every change through [IndexNow](https://www.indexnow.org/):
+the GitHub Action `.github/workflows/indexnow.yml` waits for the DigitalOcean deploy, then runs
+`node scripts/indexnow.js`. The key file `public/e360968a658a40e1d8fef4e97796f013.txt` must stay in place.
+
 After deploying, submit `https://skov.am/sitemap.xml` in
 [Google Search Console](https://search.google.com/search-console) and
-[Yandex Webmaster](https://webmaster.yandex.ru/).
+[Yandex Webmaster](https://webmaster.yandex.ru/) (both done), and in Bing Webmaster Tools.
 
 ### Run locally
 
