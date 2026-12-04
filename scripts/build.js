@@ -47,7 +47,7 @@ function jsonLd(lang, url) {
     "@type": "PostalAddress",
     streetAddress: { hy: "Մանանդյան 31/6", ru: "ул. Манандяна 31/6", en: "31/6 Manandyan St" }[lang],
     addressLocality: { hy: "Երևան", ru: "Ереван", en: "Yerevan" }[lang],
-    postalCode: "0036",
+    postalCode: "0046",
     addressCountry: "AM",
   };
   const graph = [

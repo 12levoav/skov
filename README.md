@@ -3,7 +3,7 @@
 Landing page for **skov.am** — a static, dependency-free site in three languages (Armenian, Russian, English).
 
 - Content is taken from [www.skov.com](https://www.skov.com/en/) (the RU text uses SKOV's own Russian edition; HY is a translation of the same text).
-- Local contact details: 31/6 Manandyan, Yerevan, 0036, Armenia · +374 10 464664, +374 94 150260, +374 77 150290 · k.kharatyan@skov.am (contact), technicalsupport@skov.am (support)
+- Local contact details: 31/6 Manandyan, Yerevan, 0046, Armenia · +374 10 464664, +374 94 150260, +374 77 150290 · k.kharatyan@skov.am (contact), technicalsupport@skov.am (support)
 - Brand colours: navy `#003C65`, cyan `#00ADEE`, green `#009640`.
 
 ## Structure
