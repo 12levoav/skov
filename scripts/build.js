@@ -25,6 +25,11 @@ const DEFAULT = "hy";
 const RANGE_COUNT = 14;
 const GEO = { lat: 40.1485661, lng: 44.4792927 };
 const PHONES = ["+374 10 464664", "+374 94 150260", "+374 77 150290"];
+const HOURS = [
+  { "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:00", closes: "19:00" },
+  { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "10:00", closes: "15:00" },
+];
 const today = new Date().toISOString().slice(0, 10);
 
 const esc = (s) => String(s)
@@ -65,12 +70,7 @@ function jsonLd(lang, url) {
       address: addr,
       geo: { "@type": "GeoCoordinates", latitude: GEO.lat, longitude: GEO.lng },
       hasMap: `https://www.google.com/maps/search/?api=1&query=${GEO.lat},${GEO.lng}`,
-      openingHoursSpecification: [{
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        opens: "09:00",
-        closes: "19:00",
-      }],
+      openingHoursSpecification: HOURS,
       areaServed: { "@type": "Country", name: "Armenia" },
       brand: { "@type": "Brand", name: "SKOV", url: "https://www.skov.com/" },
       sameAs: ["https://www.skov.com/"],
@@ -82,8 +82,7 @@ function jsonLd(lang, url) {
       contactPoint: [
         { "@type": "ContactPoint", contactType: "sales", email: "k.kharatyan@skov.am",
           telephone: PHONES, areaServed: "AM", availableLanguage: ["hy", "ru", "en"],
-          hoursAvailable: { "@type": "OpeningHoursSpecification",
-            dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:00", closes: "19:00" } },
+          hoursAvailable: HOURS },
         { "@type": "ContactPoint", contactType: "technical support", email: "technicalsupport@skov.am",
           areaServed: "AM", availableLanguage: ["hy", "ru", "en"] },
       ],
