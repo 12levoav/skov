@@ -65,6 +65,12 @@ function jsonLd(lang, url) {
       address: addr,
       geo: { "@type": "GeoCoordinates", latitude: GEO.lat, longitude: GEO.lng },
       hasMap: `https://www.google.com/maps/search/?api=1&query=${GEO.lat},${GEO.lng}`,
+      openingHoursSpecification: [{
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        opens: "09:00",
+        closes: "19:00",
+      }],
       areaServed: { "@type": "Country", name: "Armenia" },
       brand: { "@type": "Brand", name: "SKOV", url: "https://www.skov.com/" },
       sameAs: ["https://www.skov.com/"],
@@ -75,7 +81,9 @@ function jsonLd(lang, url) {
       ],
       contactPoint: [
         { "@type": "ContactPoint", contactType: "sales", email: "k.kharatyan@skov.am",
-          telephone: PHONES, areaServed: "AM", availableLanguage: ["hy", "ru", "en"] },
+          telephone: PHONES, areaServed: "AM", availableLanguage: ["hy", "ru", "en"],
+          hoursAvailable: { "@type": "OpeningHoursSpecification",
+            dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:00", closes: "19:00" } },
         { "@type": "ContactPoint", contactType: "technical support", email: "technicalsupport@skov.am",
           areaServed: "AM", availableLanguage: ["hy", "ru", "en"] },
       ],
