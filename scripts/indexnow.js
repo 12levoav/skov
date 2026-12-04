@@ -24,10 +24,19 @@ function localFile(url) {
   return path.join(OUT, p.endsWith("/") ? p + "index.html" : p);
 }
 
+// DigitalOcean serves the site through Cloudflare, which rewrites mailto: links
+// (email obfuscation) and may inject its decoder script, so ignore those parts.
+function normalize(html) {
+  return html
+    .replace(/<script[^>]*cdn-cgi[^>]*><\/script>/g, "")
+    .replace(/href="(?:mailto:|\/cdn-cgi\/l\/email-protection#)[^"]*"/g, 'href="EMAIL"')
+    .replace(/<a [^>]*class="__cf_email__"[^>]*>[^<]*<\/a>/g, "EMAIL");
+}
+
 async function isLive(url) {
   const res = await fetch(url, { cache: "no-store" });
   if (!res.ok) return false;
-  return (await res.text()) === fs.readFileSync(localFile(url), "utf8");
+  return normalize(await res.text()) === normalize(fs.readFileSync(localFile(url), "utf8"));
 }
 
 async function waitForDeploy() {

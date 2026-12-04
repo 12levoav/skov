@@ -5,7 +5,7 @@ name: IndexNow
 on:
   push:
     branches: [main]
-    paths: ["public/**"]
+    paths: ["public/**", "scripts/indexnow.js", ".github/workflows/indexnow.yml"]
   workflow_dispatch:
 
 concurrency:
