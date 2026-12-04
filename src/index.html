@@ -1,0 +1,301 @@
+<!doctype html>
+<!--
+  TEMPLATE — do not deploy this file directly.
+  `node scripts/build.js` renders it into public/index.html (hy), public/ru/ and public/en/.
+  {{t:key}} = text from src/i18n.js for the page language; {{head}}, {{langSwitch}}, {{range}} are generated.
+-->
+<html lang="{{lang}}">
+<head>
+{{head}}
+</head>
+<body>
+  <a class="skip-link" href="#main">{{t:a11y.skip}}</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="{{home}}" aria-label="{{t:a11y.home}}">
+        <img src="/assets/img/skov-logo.svg" alt="SKOV" width="110" height="31">
+        <span class="brand-tag">Climate for Growth</span>
+      </a>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="{{t:a11y.nav}}">
+        <a href="#home">{{t:nav.home}}</a>
+        <a href="#about">{{t:nav.about}}</a>
+        <a href="#solutions">{{t:nav.solutions}}</a>
+        <a href="#why">{{t:nav.why}}</a>
+        <a href="#contact">{{t:nav.contact}}</a>
+      </nav>
+
+      <div class="header-actions">
+{{langSwitch}}
+        <button class="nav-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="{{t:nav.menu}}">
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HOME -->
+    <section class="hero" id="home">
+      <div class="hero-media" aria-hidden="true">
+        <img src="/assets/img/hero-farm.webp" alt="" width="1280" height="853" fetchpriority="high">
+      </div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <img class="hero-logo" src="/assets/img/skov-logo.svg" alt="SKOV" width="274" height="77">
+          <p class="eyebrow eyebrow--light">{{t:hero.eyebrow}}</p>
+          <h1 class="hero-title">
+            <span>{{t:hero.title}}</span>
+            <span class="hero-subtitle">{{t:hero.subtitle}}</span>
+          </h1>
+          <p class="hero-lead">{{t:hero.lead}}</p>
+          <div class="hero-cta">
+            <a class="btn btn--primary" href="#contact">{{t:hero.cta1}}</a>
+            <a class="btn btn--ghost" href="#solutions">{{t:hero.cta2}}</a>
+          </div>
+        </div>
+
+        <aside class="hero-cards">
+          <div class="card card--accent">
+            <p>{{t:hero.badge}}</p>
+          </div>
+          <div class="card">
+            <h2 class="card-title">{{t:hero.why.title}}</h2>
+            <ul class="check-list">
+              <li>{{t:hero.why.1}}</li>
+              <li>{{t:hero.why.2}}</li>
+              <li>{{t:hero.why.3}}</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats" aria-label="{{t:a11y.stats}}">
+      <div class="container stats-grid">
+        <div class="stat"><strong>1966</strong><span>{{t:stats.1.label}}</span></div>
+        <div class="stat"><strong>500+</strong><span>{{t:stats.2.label}}</span></div>
+        <div class="stat"><strong>32 000 m²</strong><span>{{t:stats.3.label}}</span></div>
+        <div class="stat"><strong>24/7/365</strong><span>{{t:stats.4.label}}</span></div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">{{t:about.eyebrow}}</p>
+          <h2 class="section-title">{{t:about.title}}</h2>
+        </header>
+
+        <div class="about-grid">
+          <div class="prose">
+            <p>{{t:about.p1}}</p>
+            <p>{{t:about.p2}}</p>
+            <p>{{t:about.p3}}</p>
+            <p>{{t:about.p4}}</p>
+            <p>{{t:about.p5}}</p>
+          </div>
+
+          <aside class="about-side">
+            <figure class="about-figure">
+              <img src="/assets/img/made-in-denmark.webp" alt="{{t:alt.denmark}}" width="1280" height="853" loading="lazy">
+            </figure>
+            <div class="card">
+              <h3 class="card-title">{{t:about.focus.title}}</h3>
+              <ul class="check-list">
+                <li>{{t:about.focus.1}}</li>
+                <li>{{t:about.focus.2}}</li>
+                <li>{{t:about.focus.3}}</li>
+              </ul>
+            </div>
+            <div class="card card--navy">
+              <h3 class="card-title">{{t:about.dna.title}}</h3>
+              <p>{{t:about.dna.text}}</p>
+            </div>
+          </aside>
+        </div>
+
+        <blockquote class="mission">
+          <p>{{t:about.mission}}</p>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- SOLUTIONS -->
+    <section class="section section--tint" id="solutions">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">{{t:solutions.eyebrow}}</p>
+          <h2 class="section-title">{{t:solutions.title}}</h2>
+          <p class="section-lead">{{t:solutions.lead}}</p>
+        </header>
+
+        <div class="solutions-grid">
+          <article class="solution">
+            <img src="/assets/img/solution-poultry.webp" alt="{{t:alt.poultry}}" width="1280" height="726" loading="lazy">
+            <div class="solution-body">
+              <h3>{{t:solutions.poultry.title}}</h3>
+              <p>{{t:solutions.poultry.text}}</p>
+              <a class="link-arrow" href="{{t:link.poultry}}" target="_blank" rel="noopener">{{t:solutions.more}}<span class="sr-only">: {{t:solutions.poultry.title}}</span></a>
+            </div>
+          </article>
+          <article class="solution">
+            <img src="/assets/img/solution-pigs.webp" alt="{{t:alt.pigs}}" width="1280" height="853" loading="lazy">
+            <div class="solution-body">
+              <h3>{{t:solutions.pigs.title}}</h3>
+              <p>{{t:solutions.pigs.text}}</p>
+              <a class="link-arrow" href="{{t:link.pigs}}" target="_blank" rel="noopener">{{t:solutions.more}}<span class="sr-only">: {{t:solutions.pigs.title}}</span></a>
+            </div>
+          </article>
+          <article class="solution">
+            <img src="/assets/img/solution-insects.webp" alt="{{t:alt.insects}}" width="1280" height="853" loading="lazy">
+            <div class="solution-body">
+              <h3>{{t:solutions.insects.title}}</h3>
+              <p>{{t:solutions.insects.text}}</p>
+              <a class="link-arrow" href="{{t:link.insects}}" target="_blank" rel="noopener">{{t:solutions.more}}<span class="sr-only">: {{t:solutions.insects.title}}</span></a>
+            </div>
+          </article>
+          <article class="solution">
+            <img src="/assets/img/farm-denmark.webp" alt="{{t:alt.dairy}}" width="1280" height="686" loading="lazy">
+            <div class="solution-body">
+              <h3>{{t:solutions.dairy.title}}</h3>
+              <p>{{t:solutions.dairy.text}}</p>
+              <a class="link-arrow" href="{{t:link.dairy}}" target="_blank" rel="noopener">{{t:solutions.more}}<span class="sr-only">: {{t:solutions.dairy.title}}</span></a>
+            </div>
+          </article>
+        </div>
+
+        <header class="section-head section-head--sub">
+          <p class="eyebrow">{{t:products.eyebrow}}</p>
+          <h3 class="section-title section-title--sm">{{t:products.title}}</h3>
+        </header>
+
+        <div class="products-grid">
+          <article class="product">
+            <div class="product-media"><img src="/assets/img/product-bf55.webp" alt="BF 55 BlueFan" width="600" height="450" loading="lazy"></div>
+            <h4>BF 55 BlueFan</h4>
+            <ul class="tags"><li>{{t:tag.pig}}</li><li>{{t:tag.poultry}}</li></ul>
+            <p>{{t:products.bf55.text}}</p>
+          </article>
+          <article class="product">
+            <div class="product-media"><img src="/assets/img/product-spiraflex.webp" alt="Spiraflex" width="600" height="339" loading="lazy"></div>
+            <h4>Spiraflex</h4>
+            <ul class="tags"><li>{{t:tag.pig}}</li><li>{{t:tag.poultry}}</li></ul>
+            <p>{{t:products.spiraflex.text}}</p>
+          </article>
+          <article class="product">
+            <div class="product-media"><img src="/assets/img/product-bf50.webp" alt="BF 50 BlueFan" width="600" height="736" loading="lazy"></div>
+            <h4>BF 50 BlueFan</h4>
+            <ul class="tags"><li>{{t:tag.pig}}</li><li>{{t:tag.poultry}}</li><li>{{t:tag.insects}}</li></ul>
+            <p>{{t:products.bf50.text}}</p>
+          </article>
+        </div>
+
+        <header class="section-head section-head--sub">
+          <p class="eyebrow">{{t:range.eyebrow}}</p>
+          <h3 class="section-title section-title--sm">{{t:range.title}}</h3>
+          <p class="section-lead">{{t:range.lead}}</p>
+        </header>
+{{range}}
+      </div>
+    </section>
+
+    <!-- WHY SKOV -->
+    <section class="section" id="why">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">{{t:why.eyebrow}}</p>
+          <h2 class="section-title">{{t:why.title}}</h2>
+        </header>
+
+        <ol class="why-grid">
+          <li class="why-item"><h3>{{t:why.1.title}}</h3><p>{{t:why.1.text}}</p></li>
+          <li class="why-item"><h3>{{t:why.2.title}}</h3><p>{{t:why.2.text}}</p></li>
+          <li class="why-item"><h3>{{t:why.3.title}}</h3><p>{{t:why.3.text}}</p></li>
+          <li class="why-item"><h3>{{t:why.4.title}}</h3><p>{{t:why.4.text}}</p></li>
+          <li class="why-item"><h3>{{t:why.5.title}}</h3><p>{{t:why.5.text}}</p></li>
+          <li class="why-item"><h3>{{t:why.6.title}}</h3><p>{{t:why.6.text}}</p></li>
+          <li class="why-item"><h3>{{t:why.7.title}}</h3><p>{{t:why.7.text}}</p></li>
+          <li class="why-item"><h3>{{t:why.8.title}}</h3><p>{{t:why.8.text}}</p></li>
+          <li class="why-item"><h3>{{t:why.9.title}}</h3><p>{{t:why.9.text}}</p></li>
+          <li class="why-item"><h3>{{t:why.10.title}}</h3><p>{{t:why.10.text}}</p></li>
+          <li class="why-item"><h3>{{t:why.11.title}}</h3><p>{{t:why.11.text}}</p></li>
+          <li class="why-item"><h3>{{t:why.12.title}}</h3><p>{{t:why.12.text}}</p></li>
+          <li class="why-item"><h3>{{t:why.13.title}}</h3><p>{{t:why.13.text}}</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section section--navy" id="contact">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow eyebrow--light">{{t:contact.eyebrow}}</p>
+          <h2 class="section-title">{{t:contact.title}}</h2>
+          <p class="section-lead">{{t:contact.lead}}</p>
+        </header>
+
+        <div class="contact-grid">
+          <address class="contact-card">
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
+            </span>
+            <p class="contact-label">{{t:contact.address.label}}</p>
+            <p class="contact-value">{{t:contact.address}}</p>
+            <a class="link-arrow link-arrow--light" href="https://www.google.com/maps/search/?api=1&amp;query=40.1485661%2C44.4792927" target="_blank" rel="noopener">{{t:contact.map}}</a>
+          </address>
+          <div class="contact-card">
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm9 7.2L4.4 7H4v.6l8 5.4 8-5.4V7h-.4L12 12.2Z"/></svg>
+            </span>
+            <p class="contact-label">{{t:contact.email.label}}</p>
+            <a class="contact-value" href="mailto:k.kharatyan@skov.am">k.kharatyan@<wbr>skov.am</a>
+          </div>
+          <div class="contact-card">
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8Z"/></svg>
+            </span>
+            <p class="contact-label">{{t:contact.phone.label}}</p>
+            <ul class="contact-phones">
+              <li><a class="contact-value" href="tel:+37410464664">+374 10 464664</a></li>
+              <li><a class="contact-value" href="tel:+37494150260">+374 94 150260</a></li>
+              <li><a class="contact-value" href="tel:+37477150290">+374 77 150290</a></li>
+            </ul>
+          </div>
+          <div class="contact-card contact-card--image">
+            <img src="/assets/img/service.webp" alt="{{t:alt.service}}" width="1280" height="853" loading="lazy">
+            <div class="contact-card-overlay">
+              <p class="contact-label">{{t:contact.service.title}}</p>
+              <p>{{t:contact.service.text}}</p>
+              <p class="contact-support"><span>{{t:contact.support}}</span> <a href="mailto:technicalsupport@skov.am">technicalsupport@<wbr>skov.am</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="/assets/img/skov-logo.svg" alt="SKOV" width="110" height="31" loading="lazy">
+        <div>
+          <p>{{t:footer.tagline}}</p>
+          <p class="footer-address">{{t:contact.address}} · <a href="tel:+37410464664">+374 10 464664</a></p>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <p>© <span data-year>{{year}}</span> SKOV. {{t:footer.rights}}</p>
+        <a href="#top" class="footer-top">{{t:footer.top}}</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>

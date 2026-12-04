@@ -1,4 +1,9 @@
+# skov.am
 User-agent: *
 Allow: /
+
+User-agent: Yandex
+Allow: /
+Clean-param: lang /
 
 Sitemap: https://skov.am/sitemap.xml

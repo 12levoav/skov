@@ -1,6 +1,6 @@
 # skov.am
 
-Landing page for **skov.am** — a static, dependency-free site in three languages (English, Armenian, Russian).
+Landing page for **skov.am** — a static, dependency-free site in three languages (Armenian, Russian, English).
 
 - Content is taken from [www.skov.com](https://www.skov.com/en/) (the RU text uses SKOV's own Russian edition; HY is a translation of the same text).
 - Local contact details: 31/6 Manandyan, Yerevan, 0036, Armenia · +374 10 464664, +374 94 150260, +374 77 150290 · k.kharatyan@skov.am (contact), technicalsupport@skov.am (support)
@@ -9,21 +9,39 @@ Landing page for **skov.am** — a static, dependency-free site in three languag
 ## Structure
 
 ```
-public/                 ← everything that is served
-  index.html            ← the landing page
-  404.html
-  favicon.svg, robots.txt, sitemap.xml
+src/                    ← edit these
+  index.html            ← page template ({{t:key}} = text from i18n.js)
+  i18n.js               ← all texts, HY / RU / EN, plus SEO titles and descriptions
+  404.html              ← 404 template
+scripts/build.js        ← renders src/ into public/ (Node 18+, no dependencies)
+public/                 ← everything that is served (generated pages are committed)
+  index.html            ← Armenian  → https://skov.am/
+  ru/index.html         ← Russian   → https://skov.am/ru/
+  en/index.html         ← English   → https://skov.am/en/
+  404.html, sitemap.xml, robots.txt   ← generated
+  favicon.*, apple-touch-icon.png, site.webmanifest
   assets/css/style.css
-  assets/js/i18n.js     ← all texts, EN / HY / RU
-  assets/js/main.js     ← language switch, mobile menu, scroll effects
-  assets/img/           ← SKOV logo and images
+  assets/js/main.js     ← mobile menu, scroll effects, old ?lang= links
+  assets/img/           ← SKOV logo, images, og-image.jpg (link-preview image)
 .do/app.yaml            ← DigitalOcean App Platform spec
 ```
 
 ### Editing texts
 
-All copy lives in `public/assets/js/i18n.js`. Every element in `index.html` with `data-i18n="key"` is filled from that file.
-The language is picked from `?lang=hy|ru|en`, then the visitor's last choice, then the browser language (default English).
+1. Change the text in `src/i18n.js` (or the layout in `src/index.html`).
+2. Run `node scripts/build.js`.
+3. Commit `src/` **and** `public/`, then push — DigitalOcean redeploys `public/` automatically.
+
+### SEO
+
+Each language is a separate static page, so Google and Yandex index all three. Every page has its own
+title, description, canonical URL, `hreflang` links (hy / ru / en, `x-default` → Armenian),
+Open Graph and Twitter tags, geo meta tags (Yerevan) and JSON-LD (`LocalBusiness`, `WebSite`, `WebPage`).
+`sitemap.xml` lists all three pages with their language versions; `robots.txt` points to it.
+
+After deploying, submit `https://skov.am/sitemap.xml` in
+[Google Search Console](https://search.google.com/search-console) and
+[Yandex Webmaster](https://webmaster.yandex.ru/).
 
 ### Run locally
 

@@ -1,77 +1,35 @@
 (function () {
   "use strict";
 
-  var DICT = window.SKOV_I18N || {};
-  var LANGS = ["en", "hy", "ru"];
+  var PATHS = { hy: "/", ru: "/ru/", en: "/en/" };
   var STORAGE_KEY = "skov.lang";
   var root = document.documentElement;
   root.classList.add("js");
 
-  /* ---------- Language ---------- */
-  function storedLang() {
-    try { return localStorage.getItem(STORAGE_KEY); } catch (e) { return null; }
-  }
-  function storeLang(lang) {
-    try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) { /* ignore */ }
-  }
+  /* ---------- Language ----------
+     Each language is a separate static page (/, /ru/, /en/) so search engines index all three.
+     - Old links with ?lang=xx are sent to the matching page.
+     - A visitor who picked RU or EN before is sent there when they open "/" again
+       (never for search-engine bots: they do not keep localStorage). */
+  function get() { try { return localStorage.getItem(STORAGE_KEY); } catch (e) { return null; } }
+  function set(v) { try { localStorage.setItem(STORAGE_KEY, v); } catch (e) { /* ignore */ } }
 
-  function detectLang() {
-    var params = new URLSearchParams(window.location.search);
-    var fromUrl = (params.get("lang") || "").toLowerCase();
-    if (LANGS.indexOf(fromUrl) !== -1) return fromUrl;
-
-    var saved = storedLang();
-    if (saved && LANGS.indexOf(saved) !== -1) return saved;
-
-    var nav = (navigator.languages || [navigator.language || "en"]);
-    for (var i = 0; i < nav.length; i++) {
-      var code = String(nav[i]).slice(0, 2).toLowerCase();
-      if (code === "hy" || code === "ru" || code === "en") return code;
+  var wanted = (new URLSearchParams(window.location.search).get("lang") || "").toLowerCase();
+  if (PATHS[wanted]) {
+    set(wanted);
+    if (PATHS[wanted] !== window.location.pathname) {
+      window.location.replace(PATHS[wanted] + window.location.hash);
+      return;
     }
-    return "en";
+    window.history.replaceState(null, "", window.location.pathname + window.location.hash);
+  } else if (window.location.pathname === "/" && PATHS[get()] && get() !== "hy" && !document.referrer.startsWith(window.location.origin)) {
+    window.location.replace(PATHS[get()] + window.location.hash);
+    return;
   }
 
-  function t(lang, key) {
-    return (DICT[lang] && DICT[lang][key]) || (DICT.en && DICT.en[key]) || null;
-  }
-
-  function applyLang(lang) {
-    if (LANGS.indexOf(lang) === -1) lang = "en";
-    root.lang = lang;
-
-    document.querySelectorAll("[data-i18n]").forEach(function (el) {
-      var value = t(lang, el.getAttribute("data-i18n"));
-      if (value !== null) el.textContent = value;
-    });
-
-    var title = t(lang, "meta.title");
-    if (title) document.title = title;
-    var desc = document.querySelector('meta[name="description"]');
-    var descText = t(lang, "meta.description");
-    if (desc && descText) desc.setAttribute("content", descText);
-
-    document.querySelectorAll(".lang-switch [data-lang]").forEach(function (btn) {
-      var active = btn.getAttribute("data-lang") === lang;
-      btn.classList.toggle("is-active", active);
-      btn.setAttribute("aria-pressed", active ? "true" : "false");
-    });
-
-
-    var toggle = document.querySelector(".nav-toggle");
-    if (toggle) toggle.setAttribute("aria-label", t(lang, "nav.menu") || "Menu");
-
-    storeLang(lang);
-
-    var url = new URL(window.location.href);
-    if (lang === "en") url.searchParams.delete("lang"); else url.searchParams.set("lang", lang);
-    window.history.replaceState(null, "", url.pathname + url.search + url.hash);
-  }
-
-  document.querySelectorAll(".lang-switch [data-lang]").forEach(function (btn) {
-    btn.addEventListener("click", function () { applyLang(btn.getAttribute("data-lang")); });
+  document.querySelectorAll(".lang-switch a[data-lang]").forEach(function (a) {
+    a.addEventListener("click", function () { set(a.getAttribute("data-lang")); });
   });
-
-  applyLang(detectLang());
 
   /* ---------- Mobile navigation ---------- */
   var header = document.querySelector(".site-header");

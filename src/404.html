@@ -1,0 +1,37 @@
+<!doctype html>
+<!--
+  TEMPLATE — `node scripts/build.js` renders it into public/404.html.
+-->
+<html lang="hy">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 · SKOV</title>
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#003c65">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;800&family=Noto+Sans+Armenian:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="SKOV"><img src="/assets/img/skov-logo.svg" alt="SKOV" width="110" height="31"></a>
+    </div>
+  </header>
+  <main class="notfound">
+    <div>
+      <p class="code">404</p>
+      <h1>{{title}}</h1>
+{{text}}
+      <div class="notfound-links">
+{{links}}
+      </div>
+    </div>
+  </main>
+</body>
+</html>
